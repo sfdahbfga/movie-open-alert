@@ -50,7 +50,22 @@
       "movie_keyword": "진격의 거인"
     }
   ],
-  "seat_watches": [],
+  "seat_watches": [
+    {
+      "chain": "megabox",
+      "brch_no": "0052",
+      "area_cd": "30",
+      "movie_keyword": "천년여우",
+      "showing_keyword": "아트그라피",
+      "dates": [
+        "20261205"
+      ],
+      "times": [
+        "11:00"
+      ],
+      "name": "메가박스 수원AK플라자(수원역) 천년여우 아트그라피 1205"
+    }
+  ],
   "seat_filter": {
     "cgv": {
       "seat_kinds": [
