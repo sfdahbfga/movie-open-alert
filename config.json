@@ -64,6 +64,19 @@
         "11:00"
       ],
       "name": "메가박스 수원AK플라자(수원역) 천년여우 아트그라피 1205"
+    },
+    {
+      "chain": "cgv",
+      "site_no": "0293",
+      "movie_keyword": "어벤져스",
+      "showing_keyword": "SCREENX",
+      "dates": [
+        "20261216"
+      ],
+      "times": [
+        "08:00"
+      ],
+      "name": "CGV 천안터미널 어벤져스 SCREENX 1216"
     }
   ],
   "seat_filter": {
