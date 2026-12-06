@@ -57,20 +57,6 @@
     },
     {
       "chain": "megabox",
-      "brch_no": "0020",
-      "area_cd": "30",
-      "movie_keyword": "어벤져스",
-      "showing_keyword": "DOLBY",
-      "dates": [
-        "20261216"
-      ],
-      "times": [
-        "10:50"
-      ],
-      "name": "메가박스 안성스타필드 어벤져스 DOLBY 1216"
-    },
-    {
-      "chain": "megabox",
       "brch_no": "0094",
       "area_cd": "45",
       "movie_keyword": "어벤져스",
