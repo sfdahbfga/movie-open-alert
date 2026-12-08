@@ -86,10 +86,19 @@ def post_secret_drop(data):
     return json.loads(body)["id"]
 
 
-def apply_secret_drop(config):
-    """휴대폰에서 사용: 전달된 토큰을 받아 secret.json에 저장하고 메시지를 지움. 새로 받았으면 True"""
+def apply_secret_drop(config, role):
+    """봇 담당 기기에서만: 전달된 토큰을 받아 secret.json에 저장하고 메시지를 지움. 새로 받았으면 True"""
     drop = config.get("bot_secret_drop") or {}
     secret = load_json(SECRET_PATH, {})
+    bot_device = drop.get("device") or config.get("bot_device", "phone")
+    if role != bot_device:
+        # 봇 담당이 아닌 기기(오라클 서버 등)는 받지 않음. 예전 버전이 잘못 받아 둔 토큰이 있으면 지움
+        if any(k in secret for k in ("discord_bot_token", "github_token")):
+            for k in ("discord_bot_token", "github_token", "bot_drop_applied"):
+                secret.pop(k, None)
+            save_json(SECRET_PATH, secret)
+            save_log_info("[봇] 이 기기는 봇 담당이 아니라서 받아 둔 봇 토큰을 지웠어요")
+        return False
     if not drop.get("id") or secret.get("bot_drop_applied") == drop["id"]:
         return False
     url = get_webhook_url()

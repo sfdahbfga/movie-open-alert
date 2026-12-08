@@ -224,7 +224,7 @@ def main():
     threading.Thread(target=sync_main, args=(message_queue,), daemon=True).start()
     if discord_bot:
         try:
-            fresh = discord_bot.apply_secret_drop(config)   # PC에서 보낸 봇 연결 정보가 있으면 받기
+            fresh = discord_bot.apply_secret_drop(config, device_role())   # PC에서 보낸 봇 연결 정보가 있으면 받기
             repo = load_device().get("repo") or config.get("sync_repo", "")
             if discord_bot.start_if_configured(config, device_role(), repo, announce=fresh):
                 print("디스코드 명령 봇 켜짐")
