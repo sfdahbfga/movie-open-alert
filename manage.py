@@ -177,6 +177,8 @@ def remove_target(config):
         save_config(config)
         print(f"🗑  '{label}' 삭제했습니다.")
         push_config(f"감시 삭제: {label}")
+    elif s:
+        print(f"  '{s}'번은 목록에 없어요. 아무것도 지우지 않았습니다.")
 
 
 def add_seat_watch(config):
@@ -399,6 +401,58 @@ def split_coupon_watches(config):
         push_config("쿠폰 감시를 쿠폰별로 나눔")
 
 
+def connect_discord_bot(config):
+    import json as _json
+    import urllib.error
+    import discord_bot
+    if not get_webhook_url():
+        print("먼저 8번 메뉴에서 디스코드 웹후크를 설정하세요.")
+        return
+    device = {"phone": "휴대폰", "server": "오라클 서버"}.get(config.get("bot_device", "phone"), "휴대폰")
+    print("\n디스코드 채팅으로 감시를 관리하는 봇을 연결합니다. (봇은 " + device + "에서 돌아가요)")
+    print("※ 토큰은 비밀번호와 같아요. 다른 사람에게 보여주지 마세요.")
+    token = ask("\n1) 디스코드 봇 토큰을 붙여넣으세요 > ")
+    if not token:
+        return
+    try:
+        me = discord_bot.discord_api("/users/@me", token)
+    except urllib.error.HTTPError as e:
+        print(f"  봇 토큰이 맞지 않아요 (HTTP {e.code}). Developer Portal에서 다시 복사해 주세요.")
+        return
+    print(f"  ✔ 봇 확인: {me.get('username')}")
+    info = discord_bot.webhook_info()
+    try:
+        guild = discord_bot.discord_api(f"/guilds/{info['guild_id']}", token)
+        print(f"  ✔ 알림 서버에 들어와 있어요: {guild.get('name')}")
+    except urllib.error.HTTPError:
+        invite = (f"https://discord.com/oauth2/authorize?client_id={me['id']}"
+                  f"&scope=bot&permissions=68608&guild_id={info['guild_id']}")
+        print("  ✖ 봇이 아직 알림 서버에 없어요. 아래 주소를 브라우저에 붙여넣어 초대한 뒤 다시 해 주세요.")
+        print("   ", invite)
+        return
+    gh = ask("\n2) GitHub 토큰을 붙여넣으세요 > ")
+    if not gh:
+        return
+    repo = config.get("sync_repo", "")
+    try:
+        r = _json.loads(discord_bot.http_request(f"https://api.github.com/repos/{repo}",
+                                                 headers={"Authorization": f"Bearer {gh}",
+                                                          "Accept": "application/vnd.github+json"}))
+        if not (r.get("permissions") or {}).get("push"):
+            print("  ✖ 이 토큰은 저장소에 쓸 권한이 없어요. Contents 권한을 'Read and write'로 해 주세요.")
+            return
+    except urllib.error.HTTPError as e:
+        print(f"  ✖ GitHub 토큰으로 저장소({repo})를 열 수 없어요 (HTTP {e.code}). 저장소 선택과 권한을 확인해 주세요.")
+        return
+    print(f"  ✔ GitHub 저장소 쓰기 권한 확인: {repo}")
+    mid = discord_bot.post_secret_drop({"discord_bot_token": token, "github_token": gh})
+    config["bot_secret_drop"] = {"id": str(mid), "device": config.get("bot_device", "phone")}
+    save_config(config)
+    push_config("디스코드 봇 연결 정보 전달")
+    print(f"\n✅ 연결 정보를 보냈어요. {device}{'가' if device.endswith('서버') else '이'} 5분 안에 받아서 봇을 켜요.")
+    print("   디스코드에 '🤖 디스코드 명령을 받을 준비가 됐어요!'가 오면 채널에 !도움 을 보내 보세요.")
+
+
 def set_webhook(config):
     print("\n디스코드 채널 설정 > 연동 > 웹후크 > 새 웹후크 > '웹후크 URL 복사' 로 얻은 주소를 붙여넣으세요.")
     print("(secret.json에 저장됩니다. 이 주소를 아는 사람은 누구나 채널에 메시지를 보낼 수 있으니 공유하지 마세요.)")
@@ -530,6 +584,7 @@ def main():
         ("오라클 서버 설치 파일 만들기", make_server_script),
         ("휴대폰 설치 파일 만들기", make_phone_script),
         ("GitHub에 지금 올리기", manual_push),
+        ("디스코드 봇 연결 (채팅으로 설정하기)", connect_discord_bot),
     ]
     while True:
         print("\n===== 예매 오픈 알리미 설정 =====")

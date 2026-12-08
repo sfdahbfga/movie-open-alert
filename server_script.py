@@ -8,7 +8,8 @@ import tarfile
 from common import BASE_DIR, load_config, save_json, get_webhook_url
 
 OUTPUT_PATH = os.path.join(BASE_DIR, "oracle_setup.sh")
-APP_FILES = ["main.py", "common.py", "cgv.py", "megabox.py", "lotte.py", "seats.py", "sync.py", "coupons.py"]
+APP_FILES = ["main.py", "common.py", "cgv.py", "megabox.py", "lotte.py", "seats.py", "sync.py", "coupons.py",
+             "discord_bot.py", "manage.py", "server_script.py"]
 LIMIT = 30000  # 오라클 cloud-init 크기 제한(약 32KB)보다 조금 작게
 
 TEMPLATE = r"""#!/bin/bash

@@ -43,6 +43,7 @@ DEFAULT_CONFIG = {
     },
     "seat_request_gap_seconds": {"cgv": 4, "megabox": 2, "lottecinema": 3},  # 좌석 배치도 요청 사이 최소 간격(초)
     "seat_max_checks_per_cycle": 6,   # 한 번(1분)에 좌석 배치도를 최대 몇 개까지 열어볼지
+    "bot_device": "phone",    # 디스코드 명령 봇을 돌릴 기기 (CGV 조회가 되는 휴대폰)
     # 어떤 기기가 어떤 극장 체인을 맡을지 (여기를 바꾸면 재설치 없이 5분 안에 적용)
     "device_roles": {"server": ["megabox", "lottecinema"], "phone": ["cgv"]},
 }
@@ -99,7 +100,7 @@ def save_config(config):
 ##################################################
 # 인터넷 요청 (requests 라이브러리 대신 파이썬 기본 urllib 사용)
 
-def http_request(url, params=None, json_body=None, form=None, headers=None, timeout=15):
+def http_request(url, params=None, json_body=None, form=None, headers=None, timeout=15, method=None):
     if params:
         url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
     data = None
@@ -112,7 +113,7 @@ def http_request(url, params=None, json_body=None, form=None, headers=None, time
     if form is not None:
         data = urllib.parse.urlencode(form).encode("utf-8")
         headers.setdefault("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8")
-    request = urllib.request.Request(url, data=data, headers=headers, method="POST" if data else "GET")
+    request = urllib.request.Request(url, data=data, headers=headers, method=method or ("POST" if data else "GET"))
     with urllib.request.urlopen(request, timeout=timeout) as response:
         body = response.read()
         if response.headers.get("Content-Encoding", "").lower() == "gzip":

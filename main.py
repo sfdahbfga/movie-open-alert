@@ -9,7 +9,11 @@ from datetime import datetime
 import cgv
 import megabox
 from seats import seat_watch_main, Pacer
-from sync import sync_main, device_chains
+from sync import sync_main, device_chains, device_role, load_device
+try:
+    import discord_bot   # 디스코드 명령 봇 (파일이 아직 없는 옛 설치본에서도 멈추지 않게)
+except ImportError:
+    discord_bot = None
 try:
     from coupons import coupon_watch_main   # 쿠폰 취소분 감시 (파일이 아직 없는 옛 설치본에서도 멈추지 않게)
 except ImportError:
@@ -218,6 +222,14 @@ def main():
     threading.Thread(target=heartbeat_main, daemon=True).start()
     install_watchdog()
     threading.Thread(target=sync_main, args=(message_queue,), daemon=True).start()
+    if discord_bot:
+        try:
+            fresh = discord_bot.apply_secret_drop(config)   # PC에서 보낸 봇 연결 정보가 있으면 받기
+            repo = load_device().get("repo") or config.get("sync_repo", "")
+            if discord_bot.start_if_configured(config, device_role(), repo, announce=fresh):
+                print("디스코드 명령 봇 켜짐")
+        except Exception as e:
+            save_log_error(f"[봇] 시작 실패: {e}")
     if not targets and not seat_watches and not coupon_watches:
         print("이 기기에서 감시할 대상이 없습니다. (저장소에 추가되면 자동으로 시작돼요)")
         message_queue.put("ℹ️ 알리미가 켜졌지만 이 기기에서 감시할 대상이 없어요. 저장소에 추가되면 자동으로 시작돼요.")

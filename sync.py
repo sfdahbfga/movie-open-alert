@@ -11,7 +11,8 @@ import hashlib
 from common import BASE_DIR, http_request, load_json, save_json, save_log_info, save_log_error
 
 DEVICE_PATH = os.path.join(BASE_DIR, "device.json")   # 이 기기 설정 (어떤 체인을 돌릴지, 저장소 주소)
-CODE_FILES = ["main.py", "common.py", "cgv.py", "megabox.py", "lotte.py", "seats.py", "sync.py", "coupons.py"]
+CODE_FILES = ["main.py", "common.py", "cgv.py", "megabox.py", "lotte.py", "seats.py", "sync.py", "coupons.py",
+              "discord_bot.py", "manage.py", "server_script.py"]
 CHECK_SECONDS = 300  # 5분 (GitHub 비로그인 요청 제한: 시간당 60번 → 5분마다면 12번이라 여유)
 
 
