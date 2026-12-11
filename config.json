@@ -94,11 +94,11 @@
   "seat_max_checks_per_cycle": 6,
   "device_roles": {
     "server": [
-      "megabox",
       "lottecinema"
     ],
     "phone": [
-      "cgv"
+      "cgv",
+      "megabox"
     ]
   },
   "coupon_watches": [
