@@ -29,7 +29,9 @@ GATEWAY = "wss://gateway.discord.gg/?v=10&encoding=json"
 INTENTS = (1 << 9) | (1 << 15)   # 서버 메시지 + 메시지 내용(Message Content Intent)
 SESSION_TIMEOUT = 600            # 10분 동안 답이 없으면 하던 작업 취소
 
+HELP_COMMANDS = ("!", "!?", "!도움", "!도움말", "!명령", "!명령어", "!help", "!h")
 HELP = """📋 **알리미 명령어** (이 채널에서 보내세요)
+`!명령어` 이 목록 다시 보기 (`!도움`, `!?`도 같아요)
 `!목록` 등록된 감시 보기
 `!삭제` 감시 삭제
 `!cgv` `!메가박스` `!롯데` 예매 오픈 감시 추가
@@ -397,6 +399,8 @@ class Bot:
         if not text:
             return
         cmd = text.split()[0].lower()
+        if cmd in ("！", "？") or cmd.startswith("！"):   # 휴대폰 전각 느낌표도 받아 줌
+            cmd = "!" + cmd[1:].replace("？", "?")
         if self.session is not None:
             if cmd in ("!취소", "취소"):
                 self.session.answers.put("0")
@@ -405,7 +409,7 @@ class Bot:
             else:
                 self.session.answers.put(text)
             return
-        if cmd in ("!도움", "!help", "!명령어"):
+        if cmd in HELP_COMMANDS:
             self.say(HELP)
             return
         found = self.commands().get(cmd)
@@ -416,7 +420,7 @@ class Bot:
             self.session = Session(self, title, func)
             self.session.start()
         elif text.startswith("!"):
-            self.say("❓ 모르는 명령이에요. `!도움`을 보내면 명령어 목록이 나와요.")
+            self.say("❓ 모르는 명령이에요. `!명령어`를 보내면 명령어 목록이 나와요.")
 
     # --- 게이트웨이 연결
     def run_once(self):
