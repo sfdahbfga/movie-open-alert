@@ -269,7 +269,9 @@ def lotte_coupons(watch):
             "price": f"{_won(cur.get('DisplayCouponName'))} 관람" if cur and str(cur.get("DisplayCouponName", "")).isdigit() else "",
             "active": active, "start": start, "end": end,
         })
-    return d.get("EventName") or "", result
+    # 롯데시네마는 여러 영화가 묶인 무비싸다구 페이지에 영화 하나 이름을 붙여 두기도 해서(예: '<슬픈열대> 4차 무비싸다구')
+    # 공통 이름은 '무비싸다구'로 하고, 영화 이름은 쿠폰마다 따로 붙임
+    return "무비싸다구", result
 
 
 ##################################################
