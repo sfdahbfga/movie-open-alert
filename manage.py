@@ -2,6 +2,7 @@
 import os
 import shutil
 import subprocess
+import sys
 from datetime import datetime
 
 import cgv
@@ -523,12 +524,21 @@ def is_git_repo():
 def git_pull():
     if not is_git_repo():
         return
+    before = _git("rev-parse", "HEAD").stdout.strip()
     # 내 PC에서 만든(아직 못 올린) 감시 변경이 있어도, 저장소 최신 내용 위에 다시 얹어서 받음
     r = _git("pull", "--rebase")
     if r.returncode != 0:
         _git("rebase", "--abort")   # 겹쳐서 못 합쳤으면 원래 상태로 되돌림
         print("⚠ 저장소의 최신 내용을 받지 못했어요:", (r.stderr or r.stdout).strip()[:300])
         return
+    # 프로그램 파일이 새로 바뀌었으면, 새 코드로 관리 프로그램을 다시 켬
+    # (이미 메모리에 올라간 옛 코드로 계속 돌지 않게. 한 번만)
+    if os.environ.get("ALERT_MANAGE_RESTARTED") != "1":
+        changed = _git("diff", "--name-only", before, "HEAD").stdout.split()
+        if any(f.endswith(".py") for f in changed):
+            print("🔄 프로그램이 업데이트돼서 새 버전으로 다시 켭니다...\n")
+            env = dict(os.environ, ALERT_MANAGE_RESTARTED="1")
+            sys.exit(subprocess.call([sys.executable] + sys.argv, env=env))
     # 예전에 올리지 못한 감시 변경이 남아 있으면 지금 올림
     ahead = _git("rev-list", "--count", "@{u}..HEAD").stdout.strip()
     if ahead.isdigit() and int(ahead) > 0:
