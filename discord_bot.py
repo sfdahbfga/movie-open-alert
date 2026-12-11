@@ -28,6 +28,7 @@ BOT_UA = "DiscordBot (https://github.com/sfdahbfga/movie-open-alert, 1.0)"
 GATEWAY = "wss://gateway.discord.gg/?v=10&encoding=json"
 INTENTS = (1 << 9) | (1 << 15)   # 서버 메시지 + 메시지 내용(Message Content Intent)
 SESSION_TIMEOUT = 600            # 10분 동안 답이 없으면 하던 작업 취소
+EMPTY_ANSWERS = (".", "。", "-", "엔터", "그대로", "ㅇ", "ㅇㅇ")   # '그냥 엔터'로 취급할 답
 
 HELP_COMMANDS = ("!", "!?", "!도움", "!도움말", "!명령", "!명령어", "!help", "!h")
 HELP = """📋 **알리미 명령어** (이 채널에서 보내세요)
@@ -38,7 +39,8 @@ HELP = """📋 **알리미 명령어** (이 채널에서 보내세요)
 `!빈자리` 빈자리 감시 추가
 `!쿠폰` 쿠폰 취소분 감시 추가
 `!취소` 하던 작업 취소 (작업 중에 `0`을 보내도 취소)
-작업 중에는 봇이 묻는 대로 번호나 글자를 그냥 보내면 돼요."""
+작업 중에는 봇이 묻는 대로 번호나 글자를 그냥 보내면 돼요.
+기본값 그대로 쓰기(PC에서 엔터 치던 곳)는 마침표 `.` 를 보내세요."""
 
 
 ##################################################
@@ -198,6 +200,9 @@ def _input(prompt=""):
     except queue.Empty:
         s.timed_out = True
         answer = "0"
+    # 디스코드는 빈 메시지를 못 보내서, 마침표(.) 같은 걸 '그냥 엔터'로 취급
+    if answer.strip() in EMPTY_ANSWERS:
+        answer = ""
     return answer
 
 
@@ -212,6 +217,8 @@ class Session(threading.Thread):
 
     def flush(self):
         text = "".join(self.out).strip("\n")
+        # 관리 프로그램의 '엔터' 안내를 디스코드에 맞게 바꿔서 보여줌
+        text = text.replace("그냥 엔터", "마침표(.)").replace("엔터", "마침표(.)")
         self.out.clear()
         if text.strip():
             self.bot.say_block(text)
