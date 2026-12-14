@@ -54,6 +54,19 @@
         "08:00"
       ],
       "name": "메가박스 청주터미널 어벤져스 DOLBY 1216"
+    },
+    {
+      "chain": "cgv",
+      "site_no": "0293",
+      "movie_keyword": "둠스데이",
+      "showing_keyword": "SCREENX",
+      "dates": [
+        "20261218"
+      ],
+      "times": [
+        "09:20"
+      ],
+      "name": "CGV 천안터미널 둠스데이 SCREENX 1218"
     }
   ],
   "seat_filter": {
