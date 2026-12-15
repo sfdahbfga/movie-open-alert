@@ -58,11 +58,14 @@ def add_cgv(config):
             print("   ·", n)
     except Exception as e:
         print("  상영관 목록을 불러오지 못했습니다:", e)
-    print("\n특정 상영관만 감시하려면 상영관 이름에 들어있는 단어를 입력하세요.")
-    print("  예) IMAX, 4DX, SCREENX, SPHEREX, 리클라이너  /  극장 전체를 감시하려면 그냥 엔터")
-    screen_keyword = ask("상영관 키워드 > ")
-    print("\n특정 영화만 감시하려면 제목 일부를 입력하세요. (모든 영화: 그냥 엔터)")
-    movie_keyword = ask("영화 제목 키워드 > ")
+    print("\n[상영관 고르기]")
+    print("  ▶ 전체 상영관 감시: 그냥 엔터")
+    print("  ▶ 특정 상영관만 감시: 상영관 이름에 들어있는 단어 입력 (예: IMAX, 4DX, SCREENX, SPHEREX, 리클라이너)")
+    screen_keyword = ask("상영관 키워드 (전체: 그냥 엔터) > ")
+    print("\n[영화 고르기]")
+    print("  ▶ 모든 영화 감시: 그냥 엔터")
+    print("  ▶ 특정 영화만 감시: 제목 일부 입력 (예: 치이카와)")
+    movie_keyword = ask("영화 제목 키워드 (전체: 그냥 엔터) > ")
 
     name = " ".join(x for x in ["CGV", site_nm.replace("CGV", "").strip(), screen_keyword, movie_keyword] if x)
     target = {"name": name, "chain": "cgv", "site_no": site_no,
@@ -83,8 +86,10 @@ def add_megabox(config):
     if not picked:
         return
 
-    print("\n특정 영화만 감시하려면 제목 일부를 입력하세요. (모든 영화: 그냥 엔터)")
-    movie_keyword = ask("영화 제목 키워드 > ")
+    print("\n[영화 고르기]")
+    print("  ▶ 모든 영화 감시: 그냥 엔터")
+    print("  ▶ 특정 영화만 감시: 제목 일부 입력 (예: 치이카와)")
+    movie_keyword = ask("영화 제목 키워드 (전체: 그냥 엔터) > ")
     movie_no, movie_nm = "", ""
     if movie_keyword:
         movie = choose(megabox.search_movies(movie_keyword), lambda m: m[1])
@@ -113,11 +118,14 @@ def add_lotte(config):
     if not r:
         return
     target, theater_name = r
-    print("\n특정 상영관만 감시하려면 상영관 이름에 들어있는 단어를 입력하세요.")
-    print("  예) 수퍼플렉스, 샤롯데, 리클라이너, 광음  /  극장 전체를 감시하려면 그냥 엔터")
-    screen_keyword = ask("상영관 키워드 > ")
-    print("\n특정 영화만 감시하려면 제목 일부를 입력하세요. (모든 영화: 그냥 엔터)")
-    movie_keyword = ask("영화 제목 키워드 > ")
+    print("\n[상영관 고르기]")
+    print("  ▶ 전체 상영관 감시: 그냥 엔터")
+    print("  ▶ 특정 상영관만 감시: 상영관 이름에 들어있는 단어 입력 (예: 수퍼플렉스, 샤롯데, 리클라이너, 광음)")
+    screen_keyword = ask("상영관 키워드 (전체: 그냥 엔터) > ")
+    print("\n[영화 고르기]")
+    print("  ▶ 모든 영화 감시: 그냥 엔터")
+    print("  ▶ 특정 영화만 감시: 제목 일부 입력 (예: 치이카와)")
+    movie_keyword = ask("영화 제목 키워드 (전체: 그냥 엔터) > ")
     name = " ".join(x for x in ["롯데시네마", theater_name, screen_keyword, movie_keyword] if x)
     target.update({"name": name, "chain": "lottecinema",
                    "screen_keyword": screen_keyword, "movie_keyword": movie_keyword})
@@ -213,14 +221,20 @@ def add_seat_watch(config):
         watch = {"chain": "megabox", "brch_no": picked["brch_no"], "area_cd": picked["area_cd"]}
         theater_name = "메가박스 " + picked["brch_nm"]
 
-    print("\n영화 제목 일부를 입력하세요. (예: 룩백)  모든 영화: 그냥 엔터")
-    watch["movie_keyword"] = ask("영화 키워드 > ")
-    print("\n특정 회차만 보려면 키워드를 입력하세요. (예: 아트그라피, IMAX, 자막)  모든 회차: 그냥 엔터")
+    print("\n[영화 고르기]")
+    print("  ▶ 모든 영화: 그냥 엔터")
+    print("  ▶ 특정 영화만: 제목 일부 입력 (예: 룩백)")
+    watch["movie_keyword"] = ask("영화 키워드 (전체: 그냥 엔터) > ")
+    print("\n[회차 종류 고르기]")
+    print("  ▶ 모든 회차: 그냥 엔터")
+    print("  ▶ 특정 회차만: 키워드 입력 (예: 아트그라피, IMAX, 자막)")
     print("  ※ 영화 이름·상영관 이름·회차 속성(메가박스 '콘텐트 구분' 등)에서 찾습니다.")
-    watch["showing_keyword"] = ask("회차 키워드 > ")
-    print("\n날짜를 입력하세요. 여러 개는 쉼표로. (예: 1122  또는  20261122,20261123)  예매 열린 모든 날짜: 그냥 엔터")
+    watch["showing_keyword"] = ask("회차 키워드 (전체: 그냥 엔터) > ")
+    print("\n[날짜 고르기]")
+    print("  ▶ 예매 열린 모든 날짜: 그냥 엔터")
+    print("  ▶ 특정 날짜만: 입력, 여러 개는 쉼표로 (예: 1122  또는  20261122,20261123)")
     dates = []
-    for d in ask("날짜 > ").replace(" ", "").split(","):
+    for d in ask("날짜 (전체: 그냥 엔터) > ").replace(" ", "").split(","):
         if not d:
             continue
         if len(d) == 4 and d.isdigit():
@@ -230,8 +244,10 @@ def add_seat_watch(config):
             continue
         dates.append(d)
     watch["dates"] = dates
-    print("\n시작 시간을 정하려면 입력하세요. 여러 개는 쉼표로. (예: 11:00,14:30)  모든 시간: 그냥 엔터")
-    watch["times"] = [t.strip() for t in ask("시간 > ").split(",") if t.strip()]
+    print("\n[시작 시간 고르기]")
+    print("  ▶ 모든 시간: 그냥 엔터")
+    print("  ▶ 특정 시간만: 입력, 여러 개는 쉼표로 (예: 11:00,14:30)")
+    watch["times"] = [t.strip() for t in ask("시간 (전체: 그냥 엔터) > ").split(",") if t.strip()]
 
     print("\n조건에 맞는 회차를 확인하는 중... (회차 목록만 조회)")
     try:
