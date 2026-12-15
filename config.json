@@ -25,6 +25,13 @@
       "special_cd": "",
       "movie_no": "26048500",
       "movie_name": "극장판 치이카와: 인어 섬의 비밀"
+    },
+    {
+      "name": "크리스마스에 기적을 만날 확률",
+      "chain": "cgv",
+      "site_no": "0110",
+      "screen_keyword": "",
+      "movie_keyword": "크리스마스에"
     }
   ],
   "seat_watches": [
