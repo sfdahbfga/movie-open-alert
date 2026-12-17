@@ -4,13 +4,6 @@
   "daily_report_hour": 9,
   "targets": [
     {
-      "name": "CGV 천안펜타포트 치이카와",
-      "chain": "cgv",
-      "site_no": "0110",
-      "screen_keyword": "",
-      "movie_keyword": "치이카와"
-    },
-    {
       "name": "메가박스 안성스타필드 극장판 치이카와: 인어 섬의 비밀",
       "chain": "megabox",
       "brch_no": "0020",
