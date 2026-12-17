@@ -2,15 +2,7 @@
   "sync_repo": "sfdahbfga/movie-open-alert",
   "interval_seconds": 60,
   "daily_report_hour": 9,
-  "targets": [
-    {
-      "name": "CGV 천안펜타포트 크리스마스에 기적을 만날 확률",
-      "chain": "cgv",
-      "site_no": "0110",
-      "screen_keyword": "",
-      "movie_keyword": "크리스마스에 기적을 만날 확률"
-    }
-  ],
+  "targets": [],
   "seat_watches": [
     {
       "chain": "cgv",
